@@ -1,14 +1,15 @@
 const palette=['#d8ff43','#8b7cff','#40d7c1','#ff9f68','#5ea8ff','#393a35'];
 // JADA passenger-car registrations (EV column, excluding kei cars).
-const months=[5419,6245,11245,6937,8957,12225,10062,8351,13440,12733];
+const months=[5419,6245,11245,6937,8957,12225,10062,8351,13440,12733,12576];
 const currentTotal=months.reduce((sum,value)=>sum+value,0);
-const priorYearSamePeriodTotal=31576;
+// January–October 2025 baseline plus 4,209 for November, derived from JADA’s 298.8% year-on-year index (12,576 registrations; unique whole-number baseline).
+const priorYearSamePeriodTotal=31576+4209;
 const data={
   2022:{label:'2022年',total:31592,makers:[['日産',16017],['輸入車（集計）',14348],['トヨタ',618],['ホンダ',371],['SUBARU',180]]},
   2023:{label:'2023年',total:43991,makers:[['輸入車（集計）',22848],['日産',17660],['トヨタ',2546],['SUBARU',632],['ホンダ',286]]},
   2024:{label:'2024年',total:34057,makers:[['輸入車（集計）',24057],['日産',7823],['トヨタ',1789],['SUBARU',229],['ホンダ',147]]},
   2025:{label:'2025年',total:39885,makers:[['輸入車（集計）',30458],['日産',4875],['トヨタ',4203],['SUBARU',330],['ホンダ',10]]},
-  2026:{label:`2026年 1〜${months.length}月`,total:currentTotal,makers:[['輸入車（集計）',39045],['トヨタ',27549],['日産',17485],['ホンダ',7176],['SUBARU',4359]]}
+  2026:{label:`2026年 1〜${months.length}月`,total:currentTotal,makers:[['輸入車（集計）',44934],['トヨタ',30607],['日産',18770],['ホンダ',8847],['SUBARU',5032]]}
 };
 const annual=Object.entries(data).map(([year,period])=>[year,period.total]);
 let selected='2026',metric='units';
